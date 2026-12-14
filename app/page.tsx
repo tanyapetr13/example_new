@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { MOCK_BOOKING } from "@/lib/mock-booking";
+import { MOCK_BOOKING, formatBookingDate } from "@/lib/mock-booking";
 
 export default function BookingPage() {
   const [askHelp, setAskHelp] = useState(true);
@@ -25,12 +25,16 @@ export default function BookingPage() {
         <div className="mt-5 grid grid-cols-2 gap-3">
           <div className="rounded-card bg-primary p-4 text-on-primary">
             <p className="text-caption opacity-90">Заезд</p>
-            <p className="mt-1 font-semibold">{booking.checkIn.date}</p>
+            <p className="mt-1 font-semibold">
+              {formatBookingDate(booking.checkIn.date)}
+            </p>
             <p className="text-caption">с {booking.checkIn.time}</p>
           </div>
           <div className="rounded-card bg-primary p-4 text-on-primary">
             <p className="text-caption opacity-90">Выезд</p>
-            <p className="mt-1 font-semibold">{booking.checkOut.date}</p>
+            <p className="mt-1 font-semibold">
+              {formatBookingDate(booking.checkOut.date)}
+            </p>
             <p className="text-caption">до {booking.checkOut.time}</p>
           </div>
         </div>

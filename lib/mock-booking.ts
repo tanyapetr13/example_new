@@ -42,3 +42,10 @@ export const DELAY_OPTIONS: DelayOption[] = [
 export function getDelayOption(id: string): DelayOption | undefined {
   return DELAY_OPTIONS.find((option) => option.id === id);
 }
+
+export function formatBookingDate(date: string): string {
+  return new Date(date).toLocaleDateString("ru-RU", {
+    day: "numeric",
+    month: "long",
+  });
+}
