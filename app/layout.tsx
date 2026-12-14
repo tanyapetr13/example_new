@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "Учебный продукт",
-  description: "Курс технической грамотности",
+  title: "Sunflower — бронь",
+  description: "Приложение гостя отеля: бронь и перенос заезда",
 };
 export default function RootLayout({
   children,
