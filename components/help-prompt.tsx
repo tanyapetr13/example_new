@@ -23,10 +23,10 @@ export function HelpPrompt() {
     <section className="rounded-card border border-line bg-surface p-5 shadow-card">
       <p className="text-center text-body">Нужна помощь?</p>
       <div className="mt-4 grid grid-cols-2 gap-3">
-        <Button asChild size="lg">
+        <Button asChild>
           <Link href="/help">Да</Link>
         </Button>
-        <Button variant="outline" size="lg" onClick={() => setVisible(false)}>
+        <Button variant="outline" onClick={() => setVisible(false)}>
           Нет
         </Button>
       </div>

@@ -12,22 +12,24 @@ function progressWidth(readiness: number): string {
 export function BookingCard({ booking }: { booking: Booking }) {
   return (
     <section
-      className="rounded-card border border-line bg-surface p-6 shadow-card"
+      className="rounded-card border border-line bg-surface p-5 shadow-card"
       aria-label="Активная бронь"
     >
-      <h2 className="text-center text-title font-semibold">
+      <h2 className="text-center text-subtitle font-medium">
         {booking.hotelName}
       </h2>
 
-      <div className="mt-5 grid grid-cols-2 gap-3">
+      <div className="mt-4 grid grid-cols-2 gap-3">
         <div className="rounded-card bg-primary p-4 text-on-primary">
           <p className="text-caption opacity-90">Заезд</p>
-          <p className="mt-1 font-semibold">{booking.checkIn.date}</p>
+          <p className="mt-1 text-body font-semibold">{booking.checkIn.date}</p>
           <p className="text-caption">с {booking.checkIn.time}</p>
         </div>
         <div className="rounded-card bg-primary p-4 text-on-primary">
           <p className="text-caption opacity-90">Выезд</p>
-          <p className="mt-1 font-semibold">{booking.checkOut.date}</p>
+          <p className="mt-1 text-body font-semibold">
+            {booking.checkOut.date}
+          </p>
           <p className="text-caption">до {booking.checkOut.time}</p>
         </div>
       </div>
@@ -47,7 +49,7 @@ export function BookingCard({ booking }: { booking: Booking }) {
       >
         <div
           className={cn(
-            "h-2 rounded-pill bg-primary",
+            "h-2 rounded-pill bg-linear-to-r from-violet via-accent to-primary",
             progressWidth(booking.readiness),
           )}
         />

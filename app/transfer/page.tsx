@@ -26,6 +26,7 @@ export default async function TransferPage({
     <PageShell
       backHref="/help"
       backLabel="Назад"
+      compact
       title="Управление бронью"
       wide
     >

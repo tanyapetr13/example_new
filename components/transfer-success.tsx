@@ -5,23 +5,23 @@ import type { DelayOption } from "@/lib/mock-booking";
 export function TransferSuccess({ option }: { option: DelayOption }) {
   return (
     <section
-      className="rounded-card border border-line bg-surface p-6 shadow-card"
+      className="rounded-card border border-line bg-surface p-5 text-center shadow-card"
       aria-live="polite"
     >
-      <p className="text-caption font-semibold text-success">Готово</p>
-      <h2 className="mt-2 text-title font-semibold">Сообщение отправлено</h2>
-      <p className="mt-2 text-body text-secondary">
-        Ваша бронь будет сохранена.
-      </p>
+      <h2 className="text-subtitle font-semibold">
+        Сообщение отправлено
+        <span className="block">Ваша бронь будет сохранена</span>
+      </h2>
+      <div className="mx-auto mt-4 h-0.5 w-24 bg-primary" />
 
-      <dl className="mt-5 grid gap-3 text-body">
+      <dl className="mt-5 grid gap-3 text-left text-body">
         <div className="flex justify-between gap-4">
           <dt className="text-secondary">Задержка</dt>
-          <dd className="text-right font-semibold">{option.label}</dd>
+          <dd className="font-semibold">{option.label}</dd>
         </div>
         <div className="flex justify-between gap-4">
-          <dt className="text-secondary">Новое время заезда</dt>
-          <dd className="text-right font-semibold">{option.newCheckIn}</dd>
+          <dt className="text-secondary">Время заезда</dt>
+          <dd className="font-semibold">{option.newCheckIn}</dd>
         </div>
       </dl>
 

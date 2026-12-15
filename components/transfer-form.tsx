@@ -3,14 +3,14 @@ import { DELAY_OPTIONS } from "@/lib/mock-booking";
 
 export function TransferForm() {
   return (
-    <form action="/transfer" method="get" className="grid gap-5">
+    <form action="/transfer" method="get" className="grid gap-6">
       <input name="state" type="hidden" value="success" />
 
       <fieldset>
-        <legend className="text-title font-semibold">
+        <legend className="text-subtitle font-normal">
           Насколько часов перенести вашу бронь?
         </legend>
-        <div className="mt-5 grid gap-3">
+        <div className="mt-6 grid gap-4">
           {DELAY_OPTIONS.map((option, index) => (
             <label className="block" key={option.id}>
               <input
@@ -21,22 +21,19 @@ export function TransferForm() {
                 type="radio"
                 value={option.id}
               />
-              <span className="flex cursor-pointer items-center justify-between gap-3 rounded-control border border-line bg-surface px-4 py-3 text-body transition-colors peer-checked:border-primary peer-checked:bg-muted peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
-                <span>{option.label}</span>
-                <span aria-hidden="true" className="text-caption text-secondary">
-                  ↗
-                </span>
+              <span className="flex min-h-14 cursor-pointer items-center justify-center rounded-pill bg-surface px-6 py-3 text-center text-body font-medium shadow-control transition-colors peer-checked:bg-muted peer-checked:ring-2 peer-checked:ring-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
+                {option.label}
               </span>
             </label>
           ))}
         </div>
       </fieldset>
 
-      <Button size="lg" type="submit">
+      <Button className="w-full" size="lg" type="submit">
         Отправить
       </Button>
 
-      <p className="text-caption text-secondary">
+      <p className="text-center text-caption text-secondary">
         Данные на моках: сообщение отелю не отправляется.
       </p>
     </form>

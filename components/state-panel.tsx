@@ -37,7 +37,7 @@ export function StatePanel({
       >
         {isDanger ? "Ошибка" : "Пока пусто"}
       </p>
-      <h2 className="mt-2 text-title font-semibold">{title}</h2>
+      <h2 className="mt-2 text-title font-heading font-bold">{title}</h2>
       <p className="mt-2 text-body text-secondary">{description}</p>
       <Button asChild className="mt-5">
         {isExternal ? (

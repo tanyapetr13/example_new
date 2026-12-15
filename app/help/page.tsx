@@ -41,19 +41,25 @@ export default async function HelpPage({ searchParams }: HelpPageProps) {
         <div className="grid gap-6 md:grid-cols-2 md:items-start">
           <section
             aria-labelledby="contacts-title"
-            className="rounded-card border border-line bg-surface p-6 shadow-card"
+            className="rounded-card border border-line bg-surface p-5 shadow-card"
           >
-            <h2 className="text-title font-semibold" id="contacts-title">
+            <h2
+              className="text-title font-heading font-bold"
+              id="contacts-title"
+            >
               Контакты отеля
             </h2>
-            <p className="mt-4 text-body font-semibold">
+            <p className="mt-4 text-subtitle font-medium">
               {MOCK_BOOKING.hotelName}
             </p>
             <ContactList contacts={MOCK_BOOKING.contacts} />
           </section>
 
           <section aria-labelledby="manage-title">
-            <h2 className="text-title font-semibold" id="manage-title">
+            <h2
+              className="text-title font-heading font-bold"
+              id="manage-title"
+            >
               Управление бронью
             </h2>
             <div className="mt-4">
@@ -61,7 +67,7 @@ export default async function HelpPage({ searchParams }: HelpPageProps) {
                 <Link href="/transfer">Перенести</Link>
               </Button>
             </div>
-            <p className="mt-3 text-caption text-secondary">
+            <p className="mt-4 text-caption text-secondary">
               Отмена брони появится позже. Сейчас доступен только перенос.
             </p>
           </section>
