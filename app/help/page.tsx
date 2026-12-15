@@ -1,54 +1,72 @@
 import Link from "next/link";
+import { ContactList } from "@/components/contact-list";
+import { HelpSkeleton } from "@/components/help-skeleton";
+import { PageShell } from "@/components/page-shell";
+import { StatePanel } from "@/components/state-panel";
 import { Button } from "@/components/ui/button";
 import { MOCK_BOOKING } from "@/lib/mock-booking";
+import { parseScreenState } from "@/lib/screen-state";
 
-export default function HelpPage() {
-  const { hotelName, contacts } = MOCK_BOOKING;
+type HelpPageProps = {
+  searchParams: Promise<{ state?: string | string[] }>;
+};
+
+export default async function HelpPage({ searchParams }: HelpPageProps) {
+  const state = parseScreenState((await searchParams).state);
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col px-5 py-10">
-      <Link className="text-caption text-secondary underline" href="/">
-        ← Назад к брони
-      </Link>
-      <h1 className="mt-4 text-display font-semibold">Помощь</h1>
+    <PageShell backHref="/" backLabel="Назад к брони" title="Помощь" wide>
+      {state === "loading" ? <HelpSkeleton /> : null}
 
-      <section
-        className="mt-6 rounded-card border border-line bg-surface p-6 shadow-card"
-        aria-labelledby="contacts-title"
-      >
-        <h2 className="text-title font-semibold" id="contacts-title">
-          Контакты отеля
-        </h2>
-        <p className="mt-4 text-body font-semibold">{hotelName}</p>
-        <ul className="mt-3 space-y-2 text-body">
-          {contacts.phones.map((phone) => (
-            <li key={phone}>
-              <a className="underline" href={`tel:${phone}`}>
-                {phone}
-              </a>
-            </li>
-          ))}
-          <li>
-            <a className="underline" href={`mailto:${contacts.email}`}>
-              {contacts.email}
-            </a>
-          </li>
-        </ul>
-      </section>
+      {state === "empty" ? (
+        <StatePanel
+          actionHref={`mailto:${MOCK_BOOKING.contacts.email}`}
+          actionLabel="Написать в поддержку"
+          description="Отель не передал контакты. Напишите в поддержку — ответим в рабочее время."
+          title="Контактов отеля нет"
+        />
+      ) : null}
 
-      <section className="mt-6" aria-labelledby="manage-title">
-        <h2 className="text-title font-semibold" id="manage-title">
-          Управление бронью
-        </h2>
-        <div className="mt-4">
-          <Button asChild size="lg" className="w-full">
-            <Link href="/transfer">Перенести</Link>
-          </Button>
+      {state === "error" ? (
+        <StatePanel
+          actionHref="/help"
+          actionLabel="Повторить"
+          description="Проверьте соединение и попробуйте ещё раз. Номер телефона также указан в брони."
+          title="Не удалось загрузить контакты"
+          tone="danger"
+        />
+      ) : null}
+
+      {state === "success" ? (
+        <div className="grid gap-6 md:grid-cols-2 md:items-start">
+          <section
+            aria-labelledby="contacts-title"
+            className="rounded-card border border-line bg-surface p-6 shadow-card"
+          >
+            <h2 className="text-title font-semibold" id="contacts-title">
+              Контакты отеля
+            </h2>
+            <p className="mt-4 text-body font-semibold">
+              {MOCK_BOOKING.hotelName}
+            </p>
+            <ContactList contacts={MOCK_BOOKING.contacts} />
+          </section>
+
+          <section aria-labelledby="manage-title">
+            <h2 className="text-title font-semibold" id="manage-title">
+              Управление бронью
+            </h2>
+            <div className="mt-4">
+              <Button asChild className="w-full" size="lg">
+                <Link href="/transfer">Перенести</Link>
+              </Button>
+            </div>
+            <p className="mt-3 text-caption text-secondary">
+              Отмена брони появится позже. Сейчас доступен только перенос.
+            </p>
+          </section>
         </div>
-        <p className="mt-3 text-caption text-secondary">
-          Отмена брони появится позже. Сейчас доступен только перенос.
-        </p>
-      </section>
-    </main>
+      ) : null}
+    </PageShell>
   );
 }
