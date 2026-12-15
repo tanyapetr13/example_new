@@ -2,17 +2,17 @@
 @theme {
  --font-sans: Arial, Helvetica, sans-serif;
 
- --color-primary: #a5422b;
- --color-primary-hover: #86351f;
+ --color-primary: #0c348d;
+ --color-primary-hover: #0a2b76;
  --color-on-primary: #ffffff;
  --color-surface: #ffffff;
- --color-canvas: #f7f5f2;
- --color-muted: #eee9e2;
- --color-line: #d8d1c8;
- --color-ink: #25231f;
- --color-secondary: #625b52;
- --color-danger: #a52121;
- --color-success: #276445;
+ --color-canvas: #f6f8fc;
+ --color-muted: #cef2f8;
+ --color-line: #d7e0ec;
+ --color-ink: #14203a;
+ --color-secondary: #5a6678;
+ --color-danger: #b3261e;
+ --color-success: #1f7a3d;
 
  --radius-control: 0.65rem;
  --radius-card: 1.1rem;
@@ -27,7 +27,7 @@
  --text-caption: 0.875rem;
  --text-caption--line-height: 1.4;
 
- --shadow-card: 0 5px 25px rgb(37 35 31 / 0.05);
+ --shadow-card: 0 5px 25px rgb(20 32 58 / 0.06);
 
  --spacing-page: 1.25rem;
  --spacing-section: 1.5rem;
