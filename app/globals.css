@@ -36,6 +36,6 @@
 body { margin: 0; background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); }
 * { box-sizing: border-box; }
 button, input, select, textarea { font: inherit; }
-input, select, textarea { width:100%; border:1px solid var(--color-line); border-radius:var(--radius-control); padding:0.7rem; background:var(--color-surface); }
+input:not([type="radio"]):not([type="checkbox"]), select, textarea { width:100%; border:1px solid var(--color-line); border-radius:var(--radius-control); padding:0.7rem; background:var(--color-surface); }
 a, button { touch-action: manipulation; }
 label { display:block; }
