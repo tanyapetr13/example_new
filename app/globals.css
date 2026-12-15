@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @theme {
+ --font-sans: Arial, Helvetica, sans-serif;
+
  --color-primary: #a5422b;
  --color-primary-hover: #86351f;
  --color-on-primary: #ffffff;
@@ -11,15 +13,27 @@
  --color-secondary: #625b52;
  --color-danger: #a52121;
  --color-success: #276445;
+
  --radius-control: 0.65rem;
  --radius-card: 1.1rem;
+ --radius-pill: 9999px;
+
  --text-display: clamp(2rem, 5vw, 3.6rem);
+ --text-display--line-height: 1.05;
  --text-title: 1.5rem;
+ --text-title--line-height: 1.25;
  --text-body: 1rem;
+ --text-body--line-height: 1.5;
  --text-caption: 0.875rem;
+ --text-caption--line-height: 1.4;
+
  --shadow-card: 0 5px 25px rgb(37 35 31 / 0.05);
+
+ --spacing-page: 1.25rem;
+ --spacing-section: 1.5rem;
+ --spacing-stack: 0.75rem;
 }
-body { margin: 0; background: var(--color-canvas); color: var(--color-ink); font-family: Arial, sans-serif; }
+body { margin: 0; background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); }
 * { box-sizing: border-box; }
 button, input, select, textarea { font: inherit; }
 input, select, textarea { width:100%; border:1px solid var(--color-line); border-radius:var(--radius-control); padding:0.7rem; background:var(--color-surface); }
