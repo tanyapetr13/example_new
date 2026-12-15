@@ -37,7 +37,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
       ) : null}
 
       {state === "success" ? (
-        <div className="grid gap-6 lg:grid-cols-3 lg:items-start">
+        <div className="grid gap-4 md:gap-6 lg:grid-cols-3 lg:items-start">
           <div className="lg:col-span-2">
             <BookingCard booking={MOCK_BOOKING} />
           </div>

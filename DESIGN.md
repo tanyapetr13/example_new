@@ -38,6 +38,7 @@
 - Радиусы — только `rounded-control`, `rounded-card`, `rounded-pill`.
 - Тени — только `shadow-card`.
 - Отступы — из шкалы 4 / 8 / 12 / 16 / 24 px; для страницы и секций — `px-page`, `mt-section`, `gap-stack`.
+- На 375 px отступ между карточками 16 px, с 768 px — 24 px (`gap-4 md:gap-6`).
 - На экране одна основная кнопка; остальные — `outline` или `ghost`.
 - Карточка: `bg-surface`, `border-line`, `rounded-card`, `shadow-card`.
 - Интерактивный элемент — `button` или `a`; фокус виден через `outline-primary`.
