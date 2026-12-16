@@ -46,3 +46,32 @@ Windows, Node 26.14.0. Перевёрстка гостевой части под
 
 Браузерное демо `docs/demo` этим прогоном не переснималось: скрипт записи
 по-прежнему работает в 1280 × 860 и меняет данные в живой базе.
+
+# Проверка · 16 декабря 2026, КТ «контроль результата и доставка»
+
+Windows, Node 26.14.0. Логи прогонов — в [test-runs](test-runs).
+
+| Проверка | Результат | Лог |
+| --- | --- | --- |
+| `npm run typecheck` | ок | `test-runs/typecheck.log` |
+| `npm test` | 20 из 20 (6 файлов) | `test-runs/unit.log` |
+| `npm run build` | ок, 11 маршрутов | `test-runs/build.log` |
+| `npm run test:e2e` | 8 из 8 | `test-runs/e2e.log` |
+
+Тесты по acceptance criteria:
+
+- `tests/unit/acceptance.test.ts` — AC-1, AC-6, AC-7, AC-8, AC-9, AC-11.
+- `tests/e2e/acceptance.spec.ts` — AC-1, AC-2, AC-6, AC-8, AC-10 (живая база).
+- `tests/e2e/lock-screen-error.spec.ts` — регрессия по багу 1.
+- `tests/unit/lock-date.test.ts` — регрессия по багу 2.
+- `tests/unit/monitoring.test.ts` — формат события мониторинга.
+
+Баг разобран и починен: `/?state=error` показывал виджет вместо ошибки,
+день недели на экране блокировки был со строчной буквы. Журнал —
+[bugs.md](bugs.md), фикс — pull request №1, скриншоты до/после — `docs/bugs/`.
+
+Продукт в интернете: https://sunflower-tau-dun.vercel.app — вход гостя и
+виджет отдают живые данные из Supabase, ошибок в консоли нет.
+Мониторинг поймал намеренную ошибку (`docs/monitoring/prod-error-event.json`),
+Instant Rollback вернул рабочую версию (`docs/rollback/*.json`).
+Подробности — в [rollback.md](rollback.md).

@@ -89,6 +89,16 @@ npx supabase db push
 
 Пустое состояние показывается по реальному ответу базы: у гостя без брони — виджет «Брони пока нет» со ссылкой на помощь, у администратора без броней — список с предложением создать первую.
 
+## Продукт в интернете
+
+Прод: **https://sunflower-tau-dun.vercel.app** — проект Vercel `sunflower`.
+
+Переменные окружения заданы в настройках проекта: `NEXT_PUBLIC_SUPABASE_URL`,
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Config — их значение и так видно
+браузеру) и `MONITOR_PROBE_KEY` (Secret). Миграции из `supabase/migrations/`
+применены в базе. Мониторинг, откат и проверочные снимки — в
+[docs/rollback.md](docs/rollback.md).
+
 ## Проверки
 ```text
 npm run typecheck
@@ -99,6 +109,14 @@ npm run test:e2e
 ```
 
 CI запускает typecheck, тесты и сборку на push/PR. E2E поднимает свой сервер на 3100.
+
+Тесты по acceptance criteria: `tests/unit/acceptance.test.ts` (AC-1, 6, 7, 8, 9, 11)
+и `tests/e2e/acceptance.spec.ts` (AC-1, 2, 6, 8, 10). Живые e2e требуют
+`DEMO_PASSWORD` — без него они пропускаются:
+
+```text
+DEMO_PASSWORD=<пароль тестового пользователя> npm run test:e2e
+```
 
 ## Скриншоты
 
@@ -171,6 +189,8 @@ DEMO_PASSWORD=<пароль тестового пользователя> npm run
 - `components/` — каркас экрана (`app-shell`), нижняя панель (`tab-bar`), виджет, формы, скелетоны, панели состояний.
 - `components/ui/button.tsx` — локальная адаптация shadcn/ui на Radix с asChild.
 - `app/globals.css` — токены Tailwind 4 через `@theme` и градиенты панели/прогресса.
+- `instrumentation.ts`, `lib/monitoring.ts` — мониторинг серверных ошибок.
+- `app/api/monitor/probe/route.ts` — намеренная ошибка для проверки мониторинга.
 - `public/widget-photo.png` — фотоподложка виджета, вырезанная из макета.
 - `supabase/migrations/` — миграции схемы.
 - `tests/unit` и `tests/e2e` — проверки; `docs/screens` — скриншоты.
