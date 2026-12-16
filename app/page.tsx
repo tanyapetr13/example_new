@@ -47,7 +47,7 @@ export default async function LockScreenPage({
   if (context.profile.role === "admin") redirect("/bookings");
 
   let booking = null;
-  if (state !== "loading" && state !== "empty") {
+  if (state !== "loading" && state !== "empty" && state !== "error") {
     try {
       booking = await fetchLatestBooking(createUserSupabase(context));
     } catch (error) {
@@ -65,6 +65,19 @@ export default async function LockScreenPage({
 
   if (state === "loading") {
     return <LockScreen card={<WidgetSkeleton />} />;
+  }
+
+  if (state === "error") {
+    return (
+      <LockScreen
+        card={
+          <EmptyWidget
+            description="Проверьте соединение и обновите экран. Если ошибка повторяется, напишите администратору отеля."
+            title="Не удалось загрузить бронь"
+          />
+        }
+      />
+    );
   }
 
   return (
