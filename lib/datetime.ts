@@ -67,6 +67,9 @@ export function formatMoscowLockDate(value: Date | string = new Date()): string 
   })
     .format(date)
     .replace(".", "");
+  // В макете день недели с заглавной: «Пт, 24 дек.».
+  const weekdayTitle =
+    weekday.charAt(0).toUpperCase() + weekday.slice(1);
   const day = new Intl.DateTimeFormat("ru-RU", {
     timeZone: HOTEL_TIME_ZONE,
     day: "numeric",
@@ -77,7 +80,7 @@ export function formatMoscowLockDate(value: Date | string = new Date()): string 
   })
     .format(date)
     .replace(".", "");
-  return `${weekday}, ${day} ${month}.`;
+  return `${weekdayTitle}, ${day} ${month}.`;
 }
 
 /** Время экрана блокировки: «10:00». */

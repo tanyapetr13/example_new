@@ -85,12 +85,18 @@ export function BookingWidget({ booking }: { booking: BookingCardData }) {
   );
 }
 
-/** Пустое состояние виджета: активной брони нет. */
-export function EmptyWidget({ description }: { description: string }) {
+/** Пустое и ошибочное состояние виджета: брони нет или её не удалось загрузить. */
+export function EmptyWidget({
+  title = "Брони пока нет",
+  description,
+}: {
+  title?: string;
+  description: string;
+}) {
   return (
     <section className="rounded-widget bg-widget px-5 py-6 shadow-widget">
       <h1 className="text-center text-widget-title font-medium text-ink">
-        Брони пока нет
+        {title}
       </h1>
       <p className="mt-3 text-center text-widget-note text-quiet">
         {description}
