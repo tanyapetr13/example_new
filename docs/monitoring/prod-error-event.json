@@ -1,0 +1,16 @@
+{
+  "capturedAt": "2026-12-16T09:05:01.077Z",
+  "deployment": "https://sunflower-tau-dun.vercel.app",
+  "route": "/api/monitor/probe",
+  "events": [
+    {
+      "timestamp": "2026-12-16T09:04:07.522Z",
+      "level": "error",
+      "requestPath": "/api/monitor/probe",
+      "requestMethod": "GET",
+      "deploymentId": "dpl_DD1T94Lqs6ea3hzMCVRYdvFeu6s7",
+      "environment": "production",
+      "message": "{\"source\":\"sunflower.server-error\",\"message\":\"Проверка мониторинга: намеренная ошибка в коде продукка\",\"at\":\"2026-12-16T09:04:07.519Z\",\"path\":\"/api/monitor/probe?key=sunflower-probe-2026\",\"method\":\"GET\",\"routeType\":\"route\",\"routerKind\":\"App Router\"}"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-12-16T09:10:09.269Z",
+  "url": "https://sunflower-tau-dun.vercel.app/api/health",
+  "status": 200,
+  "body": {
+    "ok": true,
+    "layer": "server",
+    "message": "Запрос прошёл от браузера до серверного маршрута"
+  }
+}
