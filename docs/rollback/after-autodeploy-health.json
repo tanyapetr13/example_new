@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T09:36:36.451Z",
+  "checkedAt": "2026-12-16T10:54:09.792Z",
   "url": "https://sunflower-tau-dun.vercel.app/api/health",
   "status": 200,
   "body": {
@@ -7,6 +7,6 @@
     "layer": "server",
     "message": "Запрос прошёл от браузера до серверного маршрута"
   },
-  "deployment": "https://sunflower-iojzf35c9-tatyana12.vercel.app",
+  "deployment": "https://sunflower-qjgzyigk1-tatyana12.vercel.app",
   "note": "После Instant Rollback вернули автодеплой: свежая сборка из main снова обслуживает прод."
 }
