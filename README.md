@@ -100,6 +100,11 @@ npx supabase db push
 `supabase/migrations/` применены в базе. Мониторинг, откат и проверочные
 снимки — в [docs/rollback.md](docs/rollback.md).
 
+Репозиторий `tanyapetr13/example_new` подключён к проекту в Vercel
+(Settings → Git), прод обновляется автодеплоем при пуше в `main`.
+Порядок деплоя и список переменных, которые читает код, — в
+[docs/deploy.md](docs/deploy.md).
+
 ## LLM-функция
 
 Гость описывает задержку словами, сервер подсказывает вариант переноса:
@@ -220,6 +225,7 @@ DEMO_PASSWORD=<пароль тестового пользователя> npm run
 - `tests/unit` и `tests/e2e` — проверки; `docs/screens` — скриншоты.
 - `docs/specs` — спецификации фич; `docs/schema.md` — схема; `docs/security.md` — доступ и живые ответы API.
 - `docs/llm-evals.md` — LLM-функция, контракт и тест-набор.
+- `docs/deploy.md` — деплой на Vercel: репозиторий, домен, переменные окружения.
 - `docs/review-checklist.md` — чек-лист ревью чужого diff; `docs/review-pr1.md` — разбор своего PR.
 - `.github/workflows/ci.yml` — CI.
 

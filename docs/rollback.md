@@ -70,16 +70,26 @@ Supabase, а не скрытие переменной.
 
 ### Про автодеплой
 
-Связка Vercel ↔ GitHub не настроена: `vercel git connect` отвечает «to link
-a GitHub repository, you need to install the GitHub integration first» —
-Vercel требует установленное GitHub-приложение, а CLI его поставить не может.
-Поэтому прод обновляется вручную: `git push origin main` → `vercel deploy
---prod`. Шаги проверены на всех трёх последних коммитах, прод после каждого
-отдаёт `200 {"ok":true,…}`.
+Связка Vercel ↔ GitHub настроена: GitHub-приложение Vercel установлено на
+аккаунт, репозиторий `tanyapetr13/example_new` подключён к проекту
+`sunflower` (Settings → Git, ветка `main`). Проверено: коммит `65305e7`
+(`docs: деплой на Vercel — репозиторий, домен и переменные окружения`)
+вызвал деплой `sunflower-1l4bw779j-tatyana12.vercel.app` без ручной
+команды.
 
-Если GitHub-приложение Vercel будет установлено на репозиторий, автодеплой
-включится в настройках проекта, и ручной `vercel deploy --prod` станет не
-нужен.
+Одна нюанс: после Instant Rollback новые деплои приходят в состоянии
+STAGED — Vercel не промотит их сам, пока промоушен не разрешён вручную.
+Тогда прод переключается один раз:
+
+```text
+vercel promote <деплой>
+```
+
+Подробно о деплое — в [deploy.md](deploy.md).
+
+Если GitHub-приложение Vercel будет удалено с аккаунта, автодеплой
+остановится, и прод снова обновляется вручную: `git push origin main` →
+`vercel deploy --prod`.
 
 ### Алиас прода
 
