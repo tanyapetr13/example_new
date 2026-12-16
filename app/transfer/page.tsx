@@ -1,5 +1,6 @@
 import { redirect, unstable_rethrow } from "next/navigation";
 import { AppShell, ScreenHeader } from "@/components/app-shell";
+import { DelayHelper } from "@/components/delay-helper";
 import { StatePanel } from "@/components/state-panel";
 import { TransferForm } from "@/components/transfer-form";
 import { TransferSuccess } from "@/components/transfer-success";
@@ -104,6 +105,7 @@ export default async function TransferPage({ searchParams }: TransferPageProps) 
             Насколько часов перенести вашу бронь?
           </p>
           <TransferForm bookingId={booking.id} />
+          <DelayHelper />
         </>
       )}
     </TransferLayout>
