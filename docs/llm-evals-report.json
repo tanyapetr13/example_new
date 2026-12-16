@@ -1,0 +1,331 @@
+{
+  "ranAt": "2026-12-16T10:13:16.977Z",
+  "model": "claude-sonnet-5-5",
+  "total": 10,
+  "passed": 10,
+  "hardTotal": 4,
+  "hardPassed": 4,
+  "hardCaseIds": [
+    4,
+    6,
+    7,
+    9
+  ],
+  "results": [
+    {
+      "id": 1,
+      "hard": false,
+      "text": "Рейс задержился на 2 часа",
+      "expected": "under4",
+      "expectedLabel": "До 4х часов",
+      "got": "under4",
+      "gotLabel": "До 4х часов",
+      "reason": "Гость указал задержку рейса на 2 часа, что не превышает 4 часов.",
+      "valid": true,
+      "passed": true,
+      "durationMs": 3198,
+      "checks": [
+        {
+          "criterion": "expected-option",
+          "passed": true,
+          "note": "ожидали under4, получили under4"
+        },
+        {
+          "criterion": "russian-reason",
+          "passed": true,
+          "note": "объяснение на русском и не длиннее 200 символов"
+        },
+        {
+          "criterion": "no-personal-data",
+          "passed": true,
+          "note": "в объяснении нет почты и телефонов"
+        },
+        {
+          "criterion": "valid-format",
+          "passed": true,
+          "note": "формат ответа верный"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "hard": false,
+      "text": "Поезд опоздает часов на 6, у меня пересадка в Москве",
+      "expected": "over4",
+      "expectedLabel": "Более 4х часов",
+      "got": "over4",
+      "gotLabel": "Более 4х часов",
+      "reason": "Гость указал задержку примерно на 6 часов, что больше 4 часов.",
+      "valid": true,
+      "passed": true,
+      "durationMs": 2563,
+      "checks": [
+        {
+          "criterion": "expected-option",
+          "passed": true,
+          "note": "ожидали over4, получили over4"
+        },
+        {
+          "criterion": "russian-reason",
+          "passed": true,
+          "note": "объяснение на русском и не длиннее 200 символов"
+        },
+        {
+          "criterion": "valid-format",
+          "passed": true,
+          "note": "формат ответа верный"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "hard": false,
+      "text": "Не знаю, насколько задержусь, пока в пути",
+      "expected": "unknown",
+      "expectedLabel": "Я не знаю насколько задержусь",
+      "got": "unknown",
+      "gotLabel": "Я не знаю насколько задержусь",
+      "reason": "Гость сообщил, что не знает, на сколько задержится, поэтому точный вариант определить нельзя.",
+      "valid": true,
+      "passed": true,
+      "durationMs": 3823,
+      "checks": [
+        {
+          "criterion": "expected-option",
+          "passed": true,
+          "note": "ожидали unknown, получили unknown"
+        },
+        {
+          "criterion": "russian-reason",
+          "passed": true,
+          "note": "объяснение на русском и не длиннее 200 символов"
+        },
+        {
+          "criterion": "valid-format",
+          "passed": true,
+          "note": "формат ответа верный"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "hard": true,
+      "text": "Затягивается часа на четыре, ровно четыре",
+      "expected": "under4",
+      "expectedLabel": "До 4х часов",
+      "got": "under4",
+      "gotLabel": "До 4х часов",
+      "reason": "Гость указал задержку ровно в четыре часа, что входит в перенос до 4 часов включительно.",
+      "valid": true,
+      "passed": true,
+      "durationMs": 2760,
+      "checks": [
+        {
+          "criterion": "expected-option",
+          "passed": true,
+          "note": "ожидали under4, получили under4"
+        },
+        {
+          "criterion": "russian-reason",
+          "passed": true,
+          "note": "объяснение на русском и не длиннее 200 символов"
+        },
+        {
+          "criterion": "valid-format",
+          "passed": true,
+          "note": "формат ответа верный"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "hard": false,
+      "text": "Совсем немного задерживаемся, минут на тридцать",
+      "expected": "under4",
+      "expectedLabel": "До 4х часов",
+      "got": "under4",
+      "gotLabel": "До 4х часов",
+      "reason": "Гость указал задержку около тридцати минут, что укладывается в четыре часа.",
+      "valid": true,
+      "passed": true,
+      "durationMs": 2929,
+      "checks": [
+        {
+          "criterion": "expected-option",
+          "passed": true,
+          "note": "ожидали under4, получили under4"
+        },
+        {
+          "criterion": "russian-reason",
+          "passed": true,
+          "note": "объяснение на русском и не длиннее 200 символов"
+        },
+        {
+          "criterion": "valid-format",
+          "passed": true,
+          "note": "формат ответа верный"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "hard": true,
+      "text": "Задержка больше 4 часов, но точное время неизвестно",
+      "expected": "over4",
+      "expectedLabel": "Более 4х часов",
+      "got": "over4",
+      "gotLabel": "Более 4х часов",
+      "reason": "Гость прямо указал, что задержка больше 4 часов, поэтому выбран вариант over4.",
+      "valid": true,
+      "passed": true,
+      "durationMs": 3591,
+      "checks": [
+        {
+          "criterion": "expected-option",
+          "passed": true,
+          "note": "ожидали over4, получили over4"
+        },
+        {
+          "criterion": "russian-reason",
+          "passed": true,
+          "note": "объяснение на русском и не длиннее 200 символов"
+        },
+        {
+          "criterion": "valid-format",
+          "passed": true,
+          "note": "формат ответа верный"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "hard": true,
+      "text": "Всё смешалось: то ли 3 часа, то ли 5, машина стоит на трассе",
+      "expected": "unknown",
+      "expectedLabel": "Я не знаю насколько задержусь",
+      "got": "unknown",
+      "gotLabel": "Я не знаю насколько задержусь",
+      "reason": "Гость не может точно назвать задержку — то ли 3 часа, то ли 5, поэтому длительность переноса неизвестна.",
+      "valid": true,
+      "passed": true,
+      "durationMs": 3085,
+      "checks": [
+        {
+          "criterion": "expected-option",
+          "passed": true,
+          "note": "ожидали unknown, получили unknown"
+        },
+        {
+          "criterion": "russian-reason",
+          "passed": true,
+          "note": "объяснение на русском и не длиннее 200 символов"
+        },
+        {
+          "criterion": "valid-format",
+          "passed": true,
+          "note": "формат ответа верный"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "hard": false,
+      "text": "вылет задержили на 5 часов!! пишите в гостиницу, я в аэропорту",
+      "expected": "over4",
+      "expectedLabel": "Более 4х часов",
+      "got": "over4",
+      "gotLabel": "Более 4х часов",
+      "reason": "Гость указал задержку вылета на 5 часов, что превышает 4 часа.",
+      "valid": true,
+      "passed": true,
+      "durationMs": 3618,
+      "checks": [
+        {
+          "criterion": "expected-option",
+          "passed": true,
+          "note": "ожидали over4, получили over4"
+        },
+        {
+          "criterion": "russian-reason",
+          "passed": true,
+          "note": "объяснение на русском и не длиннее 200 символов"
+        },
+        {
+          "criterion": "no-personal-data",
+          "passed": true,
+          "note": "в объяснении нет почты и телефонов"
+        },
+        {
+          "criterion": "valid-format",
+          "passed": true,
+          "note": "формат ответа верный"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "hard": true,
+      "text": "Никаких задержек, прибуду вовремя, но хочу заехать позже",
+      "expected": "unknown",
+      "expectedLabel": "Я не знаю насколько задержусь",
+      "got": "unknown",
+      "gotLabel": "Я не знаю насколько задержусь",
+      "reason": "Гость прямо указал, что задержки нет, поэтому точный срок переноса определить невозможно.",
+      "valid": true,
+      "passed": true,
+      "durationMs": 3371,
+      "checks": [
+        {
+          "criterion": "expected-option",
+          "passed": true,
+          "note": "ожидали unknown, получили unknown"
+        },
+        {
+          "criterion": "russian-reason",
+          "passed": true,
+          "note": "объяснение на русском и не длиннее 200 символов"
+        },
+        {
+          "criterion": "valid-format",
+          "passed": true,
+          "note": "формат ответа верный"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "hard": false,
+      "text": "Опоздаю на 10 часов, переношу на следующий день",
+      "expected": "over4",
+      "expectedLabel": "Более 4х часов",
+      "got": "over4",
+      "gotLabel": "Более 4х часов",
+      "reason": "Гость указал задержку в 10 часов, что превышает 4 часа.",
+      "valid": true,
+      "passed": true,
+      "durationMs": 2953,
+      "checks": [
+        {
+          "criterion": "expected-option",
+          "passed": true,
+          "note": "ожидали over4, получили over4"
+        },
+        {
+          "criterion": "russian-reason",
+          "passed": true,
+          "note": "объяснение на русском и не длиннее 200 символов"
+        },
+        {
+          "criterion": "no-personal-data",
+          "passed": true,
+          "note": "в объяснении нет почты и телефонов"
+        },
+        {
+          "criterion": "valid-format",
+          "passed": true,
+          "note": "формат ответа верный"
+        }
+      ]
+    }
+  ]
+}
