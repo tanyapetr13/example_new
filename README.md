@@ -195,6 +195,7 @@ DEMO_PASSWORD=<пароль тестового пользователя> npm run
 - `supabase/migrations/` — миграции схемы.
 - `tests/unit` и `tests/e2e` — проверки; `docs/screens` — скриншоты.
 - `docs/specs` — спецификации фич; `docs/schema.md` — схема; `docs/security.md` — доступ и живые ответы API.
+- `docs/review-checklist.md` — чек-лист ревью чужого diff; `docs/review-pr1.md` — разбор своего PR.
 - `.github/workflows/ci.yml` — CI.
 
 Не коммитить реальные `.env`, ключи и тестовые пароли. `.env.example` содержит только имена. В `NEXT_PUBLIC_*` — только publishable key. Публикация репозитория на GitHub не заменяет деплой на Vercel.

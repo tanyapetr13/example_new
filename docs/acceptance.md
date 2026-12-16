@@ -76,5 +76,7 @@
 Живые запросы и ответы API с токенами — в [security.md](security.md).
 Схема данных — в [schema.md](schema.md).
 Журнал бага с фиксом и pull request — в [bugs.md](bugs.md).
+Ревью чужого diff — по чек-листу [review-checklist.md](review-checklist.md),
+разбор своего PR — в [review-pr1.md](review-pr1.md).
 Продукт в интернете, мониторинг и откат — в [rollback.md](rollback.md).
 Запись экрана — в [demo](demo).

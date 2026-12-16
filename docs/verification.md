@@ -75,3 +75,11 @@ Windows, Node 26.14.0. Логи прогонов — в [test-runs](test-runs).
 Мониторинг поймал намеренную ошибку (`docs/monitoring/prod-error-event.json`),
 Instant Rollback вернул рабочую версию (`docs/rollback/*.json`).
 Подробности — в [rollback.md](rollback.md).
+
+Ревью: чек-лист разбора чужого diff — [review-checklist.md](review-checklist.md),
+разбор собственного pull request №1 — [review-pr1.md](review-pr1.md)
+(комментарий оставлен в PR: https://github.com/tanyapetr13/example_new/pull/1#issuecomment-7765854379).
+
+Аудит секретов повторён после последних коммитов:
+`gitleaks git --redact` по 25 коммитам — находок нет, отчёт `[]`
+(`docs/security-gitleaks.json`).
