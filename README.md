@@ -11,8 +11,8 @@
 
 ## Запуск
 ```text
-git clone <адрес вашего репозитория>
-cd <папка репозитория>
+git clone https://github.com/tanyapetr13/example_new.git
+cd example_new
 node -v
 npm ci
 cp .env.example .env.local
@@ -30,9 +30,10 @@ nvm use 24
 Для nvm-windows те же команды с точной версией: `nvm install 24.11.0`, затем `nvm use 24.11.0`.
 
 Откройте адрес из терминала (обычно http://localhost:3000). Остановить сервер — `Ctrl+C`.
-PowerShell: при блокировке `npm.ps1` используйте `npm.cmd`. Git удобнее запускать во втором терминале.
+PowerShell: при блокировке `npm.ps1` используйте `npm.cmd`; копирование файла —
+`Copy-Item .env.example .env.local`. Git удобнее запускать во втором терминале.
 
-Без `.env.local` приложение не запустится: база обязательна, моков больше нет.
+Без `.env.local` приложение не запустится: база обязательна, моков больше нет. Схему в базе поднимает миграция — команды в разделе «База и миграции».
 
 ## База и миграции
 
@@ -119,7 +120,28 @@ npx supabase db push
 npm run test:llm   # живой прогон набора по модели, отчёт в docs/
 ```
 
-## Проверки
+## Команды и проверки
+
+Все команды соответствуют скриптам в `package.json` → `scripts` один в
+один.
+
+| Команда | Что делает |
+| --- | --- |
+| `npm ci` | установка зависимостей по `package-lock.json` (не скрипт проекта) |
+| `npm run dev` | локальный сервер, http://localhost:3000 |
+| `npm run build` | production-сборка |
+| `npm run start` | запуск уже собранной сборки |
+| `npm run typecheck` | проверка типов, `tsc --noEmit` |
+| `npm test` | юнит-тесты Vitest |
+| `npm run test:watch` | юнит-тесты в watch-режиме |
+| `npm run test:e2e` | e2e Playwright, свой сервер на 127.0.0.1:3100 |
+| `npm run test:llm` | живой прогон тест-набора LLM-функции по модели |
+| `npm run screenshots` | скриншоты экранов |
+| `npm run record-demo` | запись экрана сценария |
+
+Десять строк с `npm run` — это ровно десять скриптов из
+`package.json` → `scripts`.
+
 ```text
 npm run typecheck
 npm test
@@ -198,6 +220,58 @@ DEMO_PASSWORD=<пароль тестового пользователя> npm run
 | `09-guest-empty` | пустое состояние — у гостя нет брони |
 | `10-server-error` | ошибка сервера: бронь удалена, гость шлёт перенос |
 | `11-guest-empty-after-delete` | главный экран гостя после удаления брони |
+
+## Переменные окружения
+
+Имена — без значений. Полный шаблон с комментариями — в
+[.env.example](.env.example). Реальные `.env*` в репозиторий не попадают.
+
+### Нужны, чтобы приложение запустилось
+
+| Имя | Где читается | Что это |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | `lib/supabase/config.ts` | адрес проекта Supabase, например `https://<ref>.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `lib/supabase/config.ts` | publishable key проекта Supabase |
+
+Обе переменные с префиксом `NEXT_PUBLIC_` попадают в браузер — поэтому в
+них только адрес проекта и publishable key, никаких секретных ключей.
+Секретность данных обеспечивает RLS в базе, а не скрытие переменной.
+
+### Нужны для LLM-функции (подсказка варианта переноса)
+
+| Имя | Где читается | Что это |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | `lib/llm/client.ts` | серверный ключ модели |
+| `ANTHROPIC_BASE_URL` | `lib/llm/client.ts` | адрес API модели; по умолчанию `https://api.anthropic.com` |
+| `ANTHROPIC_MODEL` | `lib/llm/client.ts` | имя модели |
+| `LLM_MODE` | `lib/llm/client.ts` | `fixture` — отвечать без сети; в проде не задана |
+| `LLM_TIMEOUT_MS` | `lib/llm/client.ts` | таймаут ответа модели; по умолчанию 30000 |
+| `LLM_MAX_ATTEMPTS` | `lib/llm/client.ts` | число попыток; по умолчанию 2 |
+
+### Нужна для проверки мониторинга
+
+| Имя | Где читается | Что это |
+| --- | --- | --- |
+| `MONITOR_PROBE_KEY` | `lib/monitoring.ts` | ключ маршрута `GET /api/monitor/probe`; без ключа — `401` |
+
+### Только для локальных проверок
+
+| Имя | Где читается | Что это |
+| --- | --- | --- |
+| `DEMO_PASSWORD` | `tests/e2e/*`, `scripts/*.mjs` | пароль тестового пользователя для e2e, скриншотов и записи |
+| `DEMO_OUT` | `scripts/record-demo.mjs` | куда складывать видео и кадры |
+| `DEMO_BASE_URL` | `scripts/record-demo.mjs` | адрес приложения для записи |
+| `BASE_URL` | `scripts/screenshots.mjs` | адрес приложения для скриншотов |
+| `LLM_E2E_ENABLED` | `tests/e2e/llm-suggest.spec.ts` | включает проверку подсказки в браузере |
+| `COURSE_DEMO` | `playwright.config.ts` | режим демонстрации для e2e |
+| `CI` | `playwright.config.ts` | признак CI: меняет число повторов и переиспользование сервера |
+
+### В Vercel
+
+Прод-проект `sunflower`: `NEXT_PUBLIC_SUPABASE_URL` и
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Config; `MONITOR_PROBE_KEY` и
+`ANTHROPIC_API_KEY` — Secret; `ANTHROPIC_BASE_URL`, `ANTHROPIC_MODEL` —
+Config. Подробнее — в [docs/deploy.md](docs/deploy.md).
 
 ## Карта
 - `app/page.tsx` — экран блокировки: часы, дата, виджет брони и фотоподложка.

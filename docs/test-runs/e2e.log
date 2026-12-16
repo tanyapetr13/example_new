@@ -13,4 +13,4 @@ Running 11 tests using 1 worker
 [10/11] [chromium] › tests\e2e\start.spec.ts:3:1 › без входа приложение ведёт на экран входа
 [11/11] [chromium] › tests\e2e\start.spec.ts:11:1 › серверный маршрут доступен без ключей
   3 skipped
-  8 passed (1.9m)
+  8 passed (1.8m)

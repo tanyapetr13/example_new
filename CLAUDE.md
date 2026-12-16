@@ -15,18 +15,27 @@
 Перед изменением кода на Next.js прочитать руководство в `node_modules/next/dist/docs/` — версия отличается от привычной.
 
 ## Команды
+Команды ниже — это скрипты из `package.json` → `scripts`, без добавленных
+и несуществующих.
+
 ```text
-npm run dev        # локальный сервер, http://localhost:3000
-npm run typecheck  # tsc --noEmit
-npm test           # юнит-тесты Vitest
-npm run build      # production-сборка
-npm run test:e2e   # Playwright, свой сервер на 3100
-npm run test:llm   # живой прогон тест-набора LLM-функции по модели
+npm ci               # установка зависимостей по package-lock.json
+npm run dev          # локальный сервер, http://localhost:3000
+npm run build        # production-сборка
+npm run start        # запуск уже собранной сборки
+npm run typecheck    # tsc --noEmit
+npm test             # юнит-тесты Vitest
+npm run test:watch   # юнит-тесты в watch-режиме
+npm run test:e2e     # Playwright, свой сервер на 127.0.0.1:3100
+npm run test:llm     # живой прогон тест-набора LLM-функции по модели
+npm run screenshots  # скриншоты экранов
+npm run record-demo  # запись экрана сценария
 ```
 
 База: `.env.local` с `NEXT_PUBLIC_SUPABASE_URL` и `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 Схема — `npx supabase db push` (файлы в `supabase/migrations/`).
 Модель для LLM-функции: `ANTHROPIC_API_KEY`, `ANTHROPIC_BASE_URL`, `ANTHROPIC_MODEL`.
+Мониторинг: `MONITOR_PROBE_KEY`.
 
 `npm run test:llm` ходит в живую модель и требует ключ; в CI он не запускается.
 Набор и критерии проверяются без сети в `npm test` (`tests/unit/llm-evals.test.ts`).
