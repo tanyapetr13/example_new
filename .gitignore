@@ -8,3 +8,4 @@ playwright-report/
 *.tsbuildinfo
 coverage/
 .DS_Store
+supabase/.temp/

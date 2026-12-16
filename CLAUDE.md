@@ -9,7 +9,8 @@
 - Tailwind CSS 4.1 через `@theme` в `app/globals.css`.
 - shadcn/ui-адаптация на Radix (`@radix-ui/react-slot` 1.2.3), компоненты в `components/ui/`.
 - Vitest 4 (юнит), Playwright 1.56 (e2e).
-- Supabase SDK 2.80 установлен, но база пока не подключена: данные на моках.
+- Supabase: `@supabase/supabase-js` 2.119, база — проект Supabase, PostgREST + Auth + RLS.
+  Миграции — файлы в `supabase/migrations/`, применяются `npx supabase db push`.
 
 Перед изменением кода на Next.js прочитать руководство в `node_modules/next/dist/docs/` — версия отличается от привычной.
 
@@ -21,6 +22,9 @@ npm test           # юнит-тесты Vitest
 npm run build      # production-сборка
 npm run test:e2e   # Playwright, свой сервер на 3100
 ```
+
+База: `.env.local` с `NEXT_PUBLIC_SUPABASE_URL` и `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+Схема — `npx supabase db push` (файлы в `supabase/migrations/`).
 
 После изменений обязательно выполнить `npm run typecheck` и `npm test`; для UI — ещё `npm run build`.
 
@@ -53,3 +57,30 @@ feat: страница брони на моках
 - Цвета, радиусы и тени брать только из токенов `@theme` в `app/globals.css`.
 - Интерактивные элементы — `button`/`a` или компоненты `components/ui/`, не `div` с `onClick`.
 - Тексты интерфейса — на русском, как в PRODUCT.md.
+
+## Ограничения агента
+
+### Агент делает сам
+- Пишет код, миграции, политики RLS, тесты и документацию.
+- Пишет новый файл миграции в `supabase/migrations/` и проверяет его локально на PostgreSQL.
+- Запускает `npm run typecheck`, `npm test`, `npm run build`, `npm run test:e2e`, `gitleaks git --redact`.
+- Запрашивает у пользователя реальные ответы API и вносит их в `docs/security.md`.
+
+### Агент ждёт одобрения пользователя
+1. **Применение миграций к базе** — `npx supabase db push`, SQL Editor панели Supabase, любые `insert`/`update`/`delete` в боевой базе. Агент готовит SQL и показывает его, применяет только после «да».
+2. **Удаление данных** — `delete` из таблиц, удаление строк из `profiles`, `bookings`, `hotels`, сброс базы, удаление аккаунтов пользователей. Без отдельной команды — нельзя.
+3. **Установка и обновление пакетов** — любые изменения `package.json` и `package-lock.json`, включая `npm install`, `npm update` и удаление зависимостей.
+4. **Изменение политик доступа** — любые правки RLS-политик, `grant`/`revoke`, триггеров и функций безопасности (`is_admin()`, `bookings_before_write()`, `profiles_before_update()`).
+5. **Смена ключей и переменных окружения** — выпуск, отзыв и перевыпуск ключей Supabase, изменение `.env*`.
+6. **`git commit`, `git push`, `git revert`** — только по команде пользователя.
+
+### Какие данные нельзя отправлять в модель
+- Значения `.env*`: `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_ACCESS_TOKEN`, `sb_secret_…`, `service_role`, пароль базы данных, ключи API моделей (`ANTHROPIC_API_KEY` и другие). Агент не читает, не выводит и не коммитит содержимое `.env*`; в `.env.example` — только имена переменных.
+- Персональные данные гостей из `profiles` и `bookings`: имена, email, телефоны, даты заезда и выезда. В модель уходят только схема, структура запросов и обезличенные примеры; выборки из таблиц с пользовательскими данными не делаются.
+- Токены доступа и refresh-токены, даже в сокращённом виде: в отчётах они заменяются на `<TOKEN_A>`.
+- Содержимое системных логов Supabase с персональными данными.
+
+### Как агент проверяет доступ
+- Проверки RLS выполняются запросами к REST API Supabase с токеном тестового пользователя; ответы фиксируются в `docs/security.md` с токенами, заменёнными на `<TOKEN_A>`.
+- Локальный PostgreSQL используется для проверки синтаксиса миграции, триггеров и политик до подключения к облаку; вывод такой проверки не заменяет живую проверку в `docs/security.md`.
+

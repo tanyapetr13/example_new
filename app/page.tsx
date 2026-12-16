@@ -1,51 +1,111 @@
-import { BookingCard } from "@/components/booking-card";
-import { BookingSkeleton } from "@/components/booking-skeleton";
-import { HelpPrompt } from "@/components/help-prompt";
-import { PageShell } from "@/components/page-shell";
-import { StatePanel } from "@/components/state-panel";
-import { MOCK_BOOKING } from "@/lib/mock-booking";
+import { redirect, unstable_rethrow } from "next/navigation";
+import { BookingWidget, EmptyWidget } from "@/components/booking-widget";
+import { LockClock } from "@/components/lock-clock";
+import { WidgetSkeleton } from "@/components/widget-skeleton";
+import { toBookingCardData } from "@/lib/booking-view";
+import { fetchLatestBooking } from "@/lib/data";
+import { formatMoscowClock, formatMoscowLockDate } from "@/lib/datetime";
+import { friendlyServerError } from "@/lib/errors";
 import { parseScreenState } from "@/lib/screen-state";
+import {
+  createUserSupabase,
+  getAuthContext,
+  type AuthContext,
+} from "@/lib/supabase/server";
 
-type BookingPageProps = {
+type LockScreenPageProps = {
   searchParams: Promise<{ state?: string | string[] }>;
 };
 
-export default async function BookingPage({ searchParams }: BookingPageProps) {
+/**
+ * Экран блокировки: часы, дата и карточка-виджет брони поверх ночного неба.
+ * Администратор уходит в список броней отеля.
+ */
+export default async function LockScreenPage({
+  searchParams,
+}: LockScreenPageProps) {
   const state = parseScreenState((await searchParams).state);
 
+  let context: AuthContext | null = null;
+  let authError: unknown = null;
+  try {
+    context = await getAuthContext();
+  } catch (error) {
+    unstable_rethrow(error);
+    authError = error;
+  }
+
+  if (authError) {
+    return (
+      <LockScreen
+        card={<EmptyWidget description={friendlyServerError("booking-auth", authError)} />}
+      />
+    );
+  }
+
+  if (!context) redirect("/login");
+  if (context.profile.role === "admin") redirect("/bookings");
+
+  let booking = null;
+  if (state !== "loading" && state !== "empty") {
+    try {
+      booking = await fetchLatestBooking(createUserSupabase(context));
+    } catch (error) {
+      return (
+        <LockScreen
+          card={
+            <EmptyWidget
+              description={friendlyServerError("guest-booking", error)}
+            />
+          }
+        />
+      );
+    }
+  }
+
+  if (state === "loading") {
+    return <LockScreen card={<WidgetSkeleton />} />;
+  }
+
   return (
-    <PageShell eyebrow="Пт, 24 дек · 10:00" title="Бронь" wide>
-      {state === "loading" ? <BookingSkeleton /> : null}
+    <LockScreen
+      card={
+        booking ? (
+          <BookingWidget booking={toBookingCardData(booking)} />
+        ) : (
+          <EmptyWidget description="Когда отель подтвердит бронь, она появится здесь. Если бронь уже есть, напишите в поддержку." />
+        )
+      }
+    />
+  );
+}
 
-      {state === "empty" ? (
-        <StatePanel
-          actionHref="/help"
-          actionLabel="Связаться с поддержкой"
-          description="Когда отель подтвердит бронь, она появится здесь. Если бронь уже есть, напишите в поддержку."
-          title="Активной брони нет"
-        />
-      ) : null}
-
-      {state === "error" ? (
-        <StatePanel
-          actionHref="/"
-          actionLabel="Повторить"
-          description="Проверьте соединение и попробуйте ещё раз. Бронь не потеряна."
-          title="Не удалось загрузить бронь"
-          tone="danger"
-        />
-      ) : null}
-
-      {state === "success" ? (
-        <div className="grid gap-4 md:gap-6 lg:grid-cols-3 lg:items-start">
-          <div className="lg:col-span-2">
-            <BookingCard booking={MOCK_BOOKING} />
-          </div>
-          <div>
-            <HelpPrompt />
-          </div>
+function LockScreen({ card }: { card: React.ReactNode }) {
+  return (
+    <main className="lock-screen relative flex min-h-dvh flex-col overflow-hidden">
+      <div className="mx-auto flex min-h-dvh w-full max-w-app flex-col">
+        <div className="px-shell pt-26">
+          <p className="text-center text-lock-date text-on-primary/85">
+            {formatMoscowLockDate()}
+          </p>
+          <LockClock initial={formatMoscowClock()} />
         </div>
-      ) : null}
-    </PageShell>
+
+        <div className="relative z-10 mt-12 px-shell">{card}</div>
+
+        {/* Фотоподложка: занимает всё, что осталось ниже карточки. */}
+        <div
+          aria-hidden="true"
+          className="relative mt-auto min-h-46 overflow-hidden"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+            src="/widget-photo.png"
+          />
+        </div>
+      </div>
+    </main>
   );
 }

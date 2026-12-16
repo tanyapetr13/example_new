@@ -1,11 +1,18 @@
 import Link from "next/link";
+import { redirect, unstable_rethrow } from "next/navigation";
+import { AppShell } from "@/components/app-shell";
 import { ContactList } from "@/components/contact-list";
 import { HelpSkeleton } from "@/components/help-skeleton";
-import { PageShell } from "@/components/page-shell";
 import { StatePanel } from "@/components/state-panel";
 import { Button } from "@/components/ui/button";
-import { MOCK_BOOKING } from "@/lib/mock-booking";
+import { fetchBookingForHotelContacts } from "@/lib/data";
+import { friendlyServerError } from "@/lib/errors";
 import { parseScreenState } from "@/lib/screen-state";
+import {
+  createUserSupabase,
+  getAuthContext,
+  type AuthContext,
+} from "@/lib/supabase/server";
 
 type HelpPageProps = {
   searchParams: Promise<{ state?: string | string[] }>;
@@ -14,20 +21,42 @@ type HelpPageProps = {
 export default async function HelpPage({ searchParams }: HelpPageProps) {
   const state = parseScreenState((await searchParams).state);
 
-  return (
-    <PageShell backHref="/" backLabel="Назад к брони" title="Помощь" wide>
-      {state === "loading" ? <HelpSkeleton /> : null}
+  let context: AuthContext | null = null;
+  let authError: unknown = null;
+  try {
+    context = await getAuthContext();
+  } catch (error) {
+    unstable_rethrow(error);
+    authError = error;
+  }
 
-      {state === "empty" ? (
+  if (authError) {
+    return (
+      <HelpLayout>
         <StatePanel
-          actionHref={`mailto:${MOCK_BOOKING.contacts.email}`}
-          actionLabel="Написать в поддержку"
-          description="Отель не передал контакты. Напишите в поддержку — ответим в рабочее время."
-          title="Контактов отеля нет"
+          actionHref="/help"
+          actionLabel="Повторить"
+          description={friendlyServerError("help-auth", authError)}
+          title="Не удалось загрузить контакты"
+          tone="danger"
         />
-      ) : null}
+      </HelpLayout>
+    );
+  }
 
-      {state === "error" ? (
+  if (!context) redirect("/login");
+
+  if (state === "loading") {
+    return (
+      <HelpLayout>
+        <HelpSkeleton />
+      </HelpLayout>
+    );
+  }
+
+  if (state === "error") {
+    return (
+      <HelpLayout>
         <StatePanel
           actionHref="/help"
           actionLabel="Повторить"
@@ -35,44 +64,95 @@ export default async function HelpPage({ searchParams }: HelpPageProps) {
           title="Не удалось загрузить контакты"
           tone="danger"
         />
-      ) : null}
+      </HelpLayout>
+    );
+  }
 
-      {state === "success" ? (
-        <div className="grid gap-6 md:grid-cols-2 md:items-start">
-          <section
-            aria-labelledby="contacts-title"
-            className="rounded-card border border-line bg-surface p-5 shadow-card"
-          >
-            <h2
-              className="text-title font-heading font-bold"
-              id="contacts-title"
-            >
-              Контакты отеля
-            </h2>
-            <p className="mt-4 text-subtitle font-medium">
-              {MOCK_BOOKING.hotelName}
-            </p>
-            <ContactList contacts={MOCK_BOOKING.contacts} />
-          </section>
+  let hotel = null;
+  if (state !== "empty") {
+    try {
+      hotel = await fetchBookingForHotelContacts(createUserSupabase(context));
+    } catch (error) {
+      return (
+        <HelpLayout>
+          <StatePanel
+            actionHref="/help"
+            actionLabel="Повторить"
+            description={friendlyServerError("help-contacts", error)}
+            title="Не удалось загрузить контакты"
+            tone="danger"
+          />
+        </HelpLayout>
+      );
+    }
+  }
 
-          <section aria-labelledby="manage-title">
-            <h2
-              className="text-title font-heading font-bold"
-              id="manage-title"
-            >
-              Управление бронью
-            </h2>
-            <div className="mt-4">
-              <Button asChild className="w-full" size="lg">
-                <Link href="/transfer">Перенести</Link>
-              </Button>
-            </div>
-            <p className="mt-4 text-caption text-secondary">
-              Отмена брони появится позже. Сейчас доступен только перенос.
-            </p>
-          </section>
+  if (!hotel) {
+    return (
+      <HelpLayout>
+        <StatePanel
+          actionHref="/"
+          actionLabel="Вернуться к брони"
+          description="Отель пока не передал контакты. Вернитесь к брони или напишите администратору отеля."
+          title="Контактов отеля нет"
+        />
+      </HelpLayout>
+    );
+  }
+
+  const phones = [hotel.phone_primary, hotel.phone_secondary].filter(
+    (phone): phone is string => Boolean(phone),
+  );
+
+  return (
+    <HelpLayout>
+      <section aria-labelledby="contacts-title">
+        <h2
+          className="pl-1 text-section font-medium text-ink"
+          id="contacts-title"
+        >
+          Контакты отелей
+        </h2>
+        <div className="mt-4.5 rounded-card bg-surface px-5 pt-4 pb-4.5 shadow-card">
+          <p className="text-hotel font-medium capitalize text-ink">
+            {hotel.name}
+          </p>
+          <ContactList contacts={{ phones, email: hotel.email }} />
         </div>
-      ) : null}
-    </PageShell>
+      </section>
+
+      <section aria-labelledby="manage-title" className="mt-13">
+        <h2 className="pl-1 text-section font-medium text-ink" id="manage-title">
+          Управление бронью
+        </h2>
+        <div className="mt-4 grid gap-2.75">
+          <Button asChild size="lg">
+            <Link href="/transfer">Перенести</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <a href={`mailto:${hotel.email}?subject=${encodeURIComponent("Отмена брони")}`}>
+              Отменить
+            </a>
+          </Button>
+        </div>
+        <p className="mt-1.5 text-footnote text-quiet">
+          *Отмена не позднее чем за 24 часа до заезда
+        </p>
+      </section>
+    </HelpLayout>
+  );
+}
+
+/** Заголовок «Помощь» и общая колонка экрана. */
+function HelpLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <AppShell tab="help">
+      <div className="px-page pb-10">
+        <h1 className="pt-21 text-screen-title font-semibold text-accent">
+          Помощь
+        </h1>
+        <div className="mt-11 grid gap-0">{children}</div>
+      </div>
+    </AppShell>
   );
 }

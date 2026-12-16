@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Ubuntu } from "next/font/google";
+import { Golos_Text } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const golos = Golos_Text({
   subsets: ["cyrillic", "latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const ubuntu = Ubuntu({
-  subsets: ["cyrillic", "latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-ubuntu",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-golos",
   display: "swap",
 });
 
@@ -26,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ru" className={`${inter.variable} ${ubuntu.variable}`}>
+    <html lang="ru" className={golos.variable}>
       <body>{children}</body>
     </html>
   );

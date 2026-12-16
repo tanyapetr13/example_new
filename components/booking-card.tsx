@@ -1,62 +1,78 @@
-import type { Booking } from "@/lib/mock-booking";
+import type { ReactNode } from "react";
+import type { BookingCardData } from "@/lib/booking-view";
 import { cn } from "@/lib/utils";
 
-function progressWidth(readiness: number): string {
-  if (readiness >= 100) return "w-full";
-  if (readiness >= 75) return "w-3/4";
-  if (readiness >= 50) return "w-1/2";
-  if (readiness >= 25) return "w-1/4";
-  return "w-0";
+interface BookingCardProps {
+  booking: BookingCardData;
+  actions?: ReactNode;
+  showGuest?: boolean;
 }
 
-export function BookingCard({ booking }: { booking: Booking }) {
+/** Карточка брони для служебного списка администратора. */
+export function BookingCard({
+  booking,
+  actions,
+  showGuest = false,
+}: BookingCardProps) {
   return (
     <section
-      className="rounded-card border border-line bg-surface p-5 shadow-card"
-      aria-label="Активная бронь"
+      aria-label="Бронь"
+      className="rounded-card bg-surface p-5 shadow-card"
     >
-      <h2 className="text-center text-subtitle font-medium">
-        {booking.hotelName}
-      </h2>
+      {showGuest && booking.guestName ? (
+        <p className="mb-1 text-caption text-quiet">
+          Гость: {booking.guestName}
+        </p>
+      ) : null}
 
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-card bg-primary p-4 text-on-primary">
-          <p className="text-caption opacity-90">Заезд</p>
-          <p className="mt-1 text-body font-semibold">{booking.checkIn.date}</p>
+      <h2 className="text-hotel font-medium text-ink">{booking.hotelName}</h2>
+
+      <div className="mt-4 grid grid-cols-2 gap-1.5">
+        <div className="rounded-tile bg-primary px-4 py-3 text-on-primary">
+          <p className="text-caption opacity-85">Заезд</p>
+          <p className="mt-1 text-tile-value font-semibold">
+            {booking.checkIn.date}
+          </p>
           <p className="text-caption">с {booking.checkIn.time}</p>
         </div>
-        <div className="rounded-card bg-primary p-4 text-on-primary">
-          <p className="text-caption opacity-90">Выезд</p>
-          <p className="mt-1 text-body font-semibold">
+        <div className="rounded-tile bg-primary px-4 py-3 text-on-primary">
+          <p className="text-caption opacity-85">Выезд</p>
+          <p className="mt-1 text-tile-value font-semibold">
             {booking.checkOut.date}
           </p>
           <p className="text-caption">до {booking.checkOut.time}</p>
         </div>
       </div>
 
-      <p className="mt-5 text-center text-body">{booking.status}</p>
-      <p className="mt-1 text-center text-caption text-secondary">
-        Наводим порядок в номере
-      </p>
+      <p className="mt-4 text-body text-ink">{booking.statusLabel}</p>
+
+      {booking.delayLabel ? (
+        <p className="mt-1 text-caption text-quiet">
+          Перенос заезда: {booking.delayLabel}
+          {booking.newCheckInLabel ? ` · ${booking.newCheckInLabel}` : ""}
+        </p>
+      ) : null}
 
       <div
-        className="mt-3 h-2 rounded-pill bg-muted"
-        role="progressbar"
         aria-label="Готовность номера"
-        aria-valuemin={0}
         aria-valuemax={100}
+        aria-valuemin={0}
         aria-valuenow={booking.readiness}
+        className="mt-3 h-5.25 rounded-pill bg-muted"
+        role="progressbar"
       >
         <div
-          className={cn(
-            "h-2 rounded-pill bg-linear-to-r from-violet via-accent to-primary",
-            progressWidth(booking.readiness),
-          )}
+          className={cn("progress-fill h-full rounded-pill")}
+          style={{ width: `${Math.min(100, Math.max(0, booking.readiness))}%` }}
         />
       </div>
-      <p className="mt-1 text-right text-caption text-secondary">
+      <p className="mt-1 text-right text-caption text-quiet">
         {booking.readiness}%
       </p>
+
+      {actions ? (
+        <div className="mt-4 flex flex-wrap gap-3">{actions}</div>
+      ) : null}
     </section>
   );
 }

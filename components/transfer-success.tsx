@@ -1,38 +1,34 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import type { DelayOption } from "@/lib/mock-booking";
+interface TransferSuccessProps {
+  delayLabel: string;
+  newCheckInLabel: string;
+}
 
-export function TransferSuccess({ option }: { option: DelayOption }) {
+/** Итог переноса: сообщение отправлено, задержка и новое время заезда. */
+export function TransferSuccess({
+  delayLabel,
+  newCheckInLabel,
+}: TransferSuccessProps) {
   return (
     <section
-      className="rounded-card border border-line bg-surface p-5 text-center shadow-card"
       aria-live="polite"
+      className="rounded-card bg-surface px-10 pt-3.5 pb-3.5 shadow-card"
     >
-      <h2 className="text-subtitle font-semibold">
+      <h2 className="-mx-2 text-center text-result font-medium text-ink">
         Сообщение отправлено
         <span className="block">Ваша бронь будет сохранена</span>
       </h2>
-      <div className="mx-auto mt-4 h-0.5 w-24 bg-primary" />
+      <div className="mx-auto mt-5 h-0.5 w-27 rounded-pill bg-primary" />
 
-      <dl className="mt-5 grid gap-3 text-left text-body">
-        <div className="flex justify-between gap-4">
-          <dt className="text-secondary">Задержка</dt>
-          <dd className="font-semibold">{option.label}</dd>
+      <dl className="mt-5 grid gap-3 text-detail">
+        <div className="flex">
+          <dt className="w-38 shrink-0 text-ink">Задержка</dt>
+          <dd className="font-bold text-ink">{delayLabel}</dd>
         </div>
-        <div className="flex justify-between gap-4">
-          <dt className="text-secondary">Время заезда</dt>
-          <dd className="font-semibold">{option.newCheckIn}</dd>
+        <div className="flex">
+          <dt className="w-38 shrink-0 text-ink">Время заезда</dt>
+          <dd className="font-bold text-ink">{newCheckInLabel}</dd>
         </div>
       </dl>
-
-      <div className="mt-6 grid gap-3">
-        <Button asChild size="lg">
-          <Link href="/">На главную</Link>
-        </Button>
-        <Button asChild variant="ghost">
-          <Link href="/transfer">Выбрать другое время</Link>
-        </Button>
-      </div>
     </section>
   );
 }

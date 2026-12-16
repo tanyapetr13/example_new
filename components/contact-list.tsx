@@ -1,58 +1,41 @@
-import type { Booking } from "@/lib/mock-booking";
+import { MailIcon, PhoneIcon } from "@/components/icons";
 
-function PhoneIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-5 w-5 shrink-0 text-primary"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      viewBox="0 0 24 24"
-    >
-      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
-    </svg>
-  );
+interface ContactListProps {
+  contacts: {
+    phones: string[];
+    email: string;
+  };
 }
 
-function MailIcon() {
+/**
+ * Контакты отеля: один значок телефона на общий список номеров
+ * и почта со своим значком — как в макете.
+ */
+export function ContactList({ contacts }: ContactListProps) {
   return (
-    <svg
-      aria-hidden="true"
-      className="h-5 w-5 shrink-0 text-primary"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      viewBox="0 0 24 24"
-    >
-      <rect height="16" rx="2" width="20" x="2" y="4" />
-      <path d="m2 7 10 7 10-7" />
-    </svg>
-  );
-}
-
-export function ContactList({
-  contacts,
-}: {
-  contacts: Booking["contacts"];
-}) {
-  return (
-    <ul className="mt-4 flex flex-col gap-3 text-body">
-      {contacts.phones.map((phone) => (
-        <li className="flex items-center gap-3" key={phone}>
-          <PhoneIcon />
-          <a className="hover:underline" href={`tel:${phone}`}>
-            {phone}
-          </a>
+    <ul className="mt-4.5 flex flex-col gap-5 pl-1">
+      {contacts.phones.length > 0 ? (
+        <li className="flex items-center gap-5">
+          <PhoneIcon className="h-6 w-6 shrink-0 text-primary" />
+          <div className="flex flex-col">
+            {contacts.phones.map((phone) => (
+              <a
+                className="text-contact font-medium text-ink hover:text-primary"
+                href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                key={phone}
+              >
+                {phone}
+              </a>
+            ))}
+          </div>
         </li>
-      ))}
-      <li className="flex items-center gap-3">
-        <MailIcon />
-        <a className="hover:underline" href={`mailto:${contacts.email}`}>
+      ) : null}
+      <li className="flex items-center gap-5">
+        <MailIcon className="h-6 w-6 shrink-0 text-primary" />
+        <a
+          className="text-body text-ink hover:text-primary"
+          href={`mailto:${contacts.email}`}
+        >
           {contacts.email}
         </a>
       </li>

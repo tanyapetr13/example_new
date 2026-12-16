@@ -1,17 +1,11 @@
 import { test, expect } from "@playwright/test";
 
-test("главный экран показывает бронь и переключает состояние", async ({
-  page,
-}) => {
+test("без входа приложение ведёт на экран входа", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Бронь" })).toBeVisible();
-  await expect(page.getByText("отель Sunflower")).toBeVisible();
-
-  await page.goto("/?state=error");
-  await expect(
-    page.getByRole("heading", { name: "Не удалось загрузить бронь" }),
-  ).toBeVisible();
-  await expect(page.getByRole("link", { name: "Повторить" })).toBeVisible();
+  await expect(page).toHaveURL(/\/login/);
+  await expect(page.getByRole("heading", { name: "Вход" })).toBeVisible();
+  await expect(page.getByLabel("Email")).toBeVisible();
+  await expect(page.getByLabel("Пароль")).toBeVisible();
 });
 
 test("серверный маршрут доступен без ключей", async ({ page }) => {

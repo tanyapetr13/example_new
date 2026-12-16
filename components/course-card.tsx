@@ -18,11 +18,11 @@ export function CourseCard({
         compact ? "p-4" : "p-6",
       )}
     >
-      <p className="mb-2 text-caption text-secondary">
+      <p className="mb-2 text-caption text-quiet">
         {available ? "Есть места" : "Мест нет"}
       </p>
-      <h2 className="text-title font-semibold">{title}</h2>
-      <p className="mt-3 text-body text-secondary">{caption}</p>
+      <h2 className="text-section font-semibold">{title}</h2>
+      <p className="mt-3 text-body text-quiet">{caption}</p>
     </article>
   );
 }

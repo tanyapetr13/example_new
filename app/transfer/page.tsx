@@ -1,54 +1,127 @@
-import { PageShell } from "@/components/page-shell";
+import { redirect, unstable_rethrow } from "next/navigation";
+import { AppShell, ScreenHeader } from "@/components/app-shell";
+import { StatePanel } from "@/components/state-panel";
 import { TransferForm } from "@/components/transfer-form";
 import { TransferSuccess } from "@/components/transfer-success";
-import { DELAY_OPTIONS, getDelayOption } from "@/lib/mock-booking";
+import { getDelayOption } from "@/lib/booking-options";
+import { getTransferTimeLabel } from "@/lib/booking-view";
+import { fetchLatestBooking } from "@/lib/data";
+import { friendlyServerError } from "@/lib/errors";
+import { parseTransferState } from "@/lib/screen-state";
 import {
-  firstParam,
-  parseTransferState,
-} from "@/lib/screen-state";
+  createUserSupabase,
+  getAuthContext,
+  type AuthContext,
+} from "@/lib/supabase/server";
 
 type TransferPageProps = {
-  searchParams: Promise<{
-    state?: string | string[];
-    delay?: string | string[];
-  }>;
+  searchParams: Promise<{ state?: string | string[] }>;
 };
 
-export default async function TransferPage({
-  searchParams,
-}: TransferPageProps) {
-  const params = await searchParams;
-  const state = parseTransferState(params.state);
-  const selected =
-    getDelayOption(firstParam(params.delay) ?? "") ?? DELAY_OPTIONS[0];
+export default async function TransferPage({ searchParams }: TransferPageProps) {
+  const state = parseTransferState((await searchParams).state);
+
+  let context: AuthContext | null = null;
+  let authError: unknown = null;
+  try {
+    context = await getAuthContext();
+  } catch (error) {
+    unstable_rethrow(error);
+    authError = error;
+  }
+
+  if (authError) {
+    return (
+      <TransferLayout>
+        <StatePanel
+          actionHref="/transfer"
+          actionLabel="Повторить"
+          description={friendlyServerError("transfer-auth", authError)}
+          title="Не удалось открыть перенос"
+          tone="danger"
+        />
+      </TransferLayout>
+    );
+  }
+
+  if (!context) redirect("/login");
+
+  let booking = null;
+  try {
+    booking = await fetchLatestBooking(createUserSupabase(context));
+  } catch (error) {
+    return (
+      <TransferLayout>
+        <StatePanel
+          actionHref="/transfer"
+          actionLabel="Повторить"
+          description={friendlyServerError("transfer-booking", error)}
+          title="Не удалось загрузить бронь"
+          tone="danger"
+        />
+      </TransferLayout>
+    );
+  }
+
+  if (!booking) {
+    return (
+      <TransferLayout>
+        <StatePanel
+          actionHref="/"
+          actionLabel="Вернуться к брони"
+          description="Перенести можно только активную бронь. Когда отель подтвердит бронь, она появится на главном экране."
+          title="Нет активной брони"
+        />
+      </TransferLayout>
+    );
+  }
+
+  const option = booking.delay_option
+    ? getDelayOption(booking.delay_option)
+    : undefined;
+  const showSuccess = state === "success" && Boolean(option);
 
   return (
-    <PageShell
-      backHref="/help"
-      backLabel="Назад"
-      compact
-      title="Управление бронью"
-      wide
-    >
+    <TransferLayout>
       {state === "error" ? (
-        <div
-          className="mb-5 rounded-card border border-danger bg-surface p-5 shadow-card"
-          role="alert"
-        >
-          <p className="text-caption font-semibold text-danger">
-            Ошибка отправки
-          </p>
-          <p className="mt-2 text-body text-secondary">
-            Сообщение не ушло. Проверьте связь и нажмите «Отправить» ещё раз.
-          </p>
+        <StatePanel
+          actionHref="/transfer"
+          actionLabel="Повторить"
+          description="Сообщение не ушло. Проверьте связь и выберите вариант ещё раз."
+          title="Не удалось отправить"
+          tone="danger"
+        />
+      ) : showSuccess && option ? (
+        <div className="mt-16">
+          <TransferSuccess
+            delayLabel={option.label}
+            newCheckInLabel={getTransferTimeLabel(booking)}
+          />
         </div>
-      ) : null}
-
-      {state === "success" ? (
-        <TransferSuccess option={selected} />
       ) : (
-        <TransferForm />
+        <>
+          <p className="mt-16 pl-1.5 text-question text-ink">
+            Насколько часов перенести вашу бронь?
+          </p>
+          <TransferForm bookingId={booking.id} />
+        </>
       )}
-    </PageShell>
+    </TransferLayout>
+  );
+}
+
+/** Шапка «назад + Управление бронью» и общая колонка экрана. */
+function TransferLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <AppShell tab="help">
+      <div className="px-page pb-10">
+        <ScreenHeader
+          backHref="/help"
+          backLabel="Назад к помощи"
+          title="Управление бронью"
+        />
+        {children}
+      </div>
+    </AppShell>
   );
 }
