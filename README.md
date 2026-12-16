@@ -95,9 +95,24 @@ npx supabase db push
 
 Переменные окружения заданы в настройках проекта: `NEXT_PUBLIC_SUPABASE_URL`,
 `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Config — их значение и так видно
-браузеру) и `MONITOR_PROBE_KEY` (Secret). Миграции из `supabase/migrations/`
-применены в базе. Мониторинг, откат и проверочные снимки — в
-[docs/rollback.md](docs/rollback.md).
+браузеру), `MONITOR_PROBE_KEY` (Secret) и `ANTHROPIC_API_KEY` (Secret) с
+`ANTHROPIC_BASE_URL`, `ANTHROPIC_MODEL` (Config) для LLM-функции. Миграции из
+`supabase/migrations/` применены в базе. Мониторинг, откат и проверочные
+снимки — в [docs/rollback.md](docs/rollback.md).
+
+## LLM-функция
+
+Гость описывает задержку словами, сервер подсказывает вариант переноса:
+`POST /api/llm/suggest-delay` → `option`, `optionLabel`, `reason`.
+Подсказка не ломает сценарий: при сбое модели гость выбирает вариант вручную.
+
+Контракт, тест-набор из 10 запросов и результат прогона — в
+[docs/llm-evals.md](docs/llm-evals.md) и
+[docs/llm-evals-report.json](docs/llm-evals-report.json).
+
+```text
+npm run test:llm   # живой прогон набора по модели, отчёт в docs/
+```
 
 ## Проверки
 ```text
@@ -116,6 +131,12 @@ CI запускает typecheck, тесты и сборку на push/PR. E2E п
 
 ```text
 DEMO_PASSWORD=<пароль тестового пользователя> npm run test:e2e
+```
+
+Проверка LLM-функции на живом ответе модели (нужен `LLM_E2E_ENABLED`):
+
+```text
+LLM_E2E_ENABLED=1 DEMO_PASSWORD=<пароль> npx playwright test tests/e2e/llm-suggest.spec.ts
 ```
 
 ## Скриншоты
@@ -191,10 +212,14 @@ DEMO_PASSWORD=<пароль тестового пользователя> npm run
 - `app/globals.css` — токены Tailwind 4 через `@theme` и градиенты панели/прогресса.
 - `instrumentation.ts`, `lib/monitoring.ts` — мониторинг серверных ошибок.
 - `app/api/monitor/probe/route.ts` — намеренная ошибка для проверки мониторинга.
+- `lib/llm/` — LLM-функция: контракт, клиент модели, тест-набор.
+- `app/api/llm/suggest-delay/route.ts` — серверный маршрут подсказки варианта.
+- `components/delay-helper.tsx` — блок «Подсказать вариант» на экране переноса.
 - `public/widget-photo.png` — фотоподложка виджета, вырезанная из макета.
 - `supabase/migrations/` — миграции схемы.
 - `tests/unit` и `tests/e2e` — проверки; `docs/screens` — скриншоты.
 - `docs/specs` — спецификации фич; `docs/schema.md` — схема; `docs/security.md` — доступ и живые ответы API.
+- `docs/llm-evals.md` — LLM-функция, контракт и тест-набор.
 - `docs/review-checklist.md` — чек-лист ревью чужого diff; `docs/review-pr1.md` — разбор своего PR.
 - `.github/workflows/ci.yml` — CI.
 

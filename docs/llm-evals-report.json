@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-16T10:13:16.977Z",
+  "ranAt": "2026-12-16T10:35:11.965Z",
   "model": "claude-sonnet-5-5",
   "total": 10,
   "passed": 10,
@@ -20,10 +20,10 @@
       "expectedLabel": "До 4х часов",
       "got": "under4",
       "gotLabel": "До 4х часов",
-      "reason": "Гость указал задержку рейса на 2 часа, что не превышает 4 часов.",
+      "reason": "Гость указал задержку в 2 часа, что не превышает 4 часов.",
       "valid": true,
       "passed": true,
-      "durationMs": 3198,
+      "durationMs": 5239,
       "checks": [
         {
           "criterion": "expected-option",
@@ -55,10 +55,10 @@
       "expectedLabel": "Более 4х часов",
       "got": "over4",
       "gotLabel": "Более 4х часов",
-      "reason": "Гость указал задержку примерно на 6 часов, что больше 4 часов.",
+      "reason": "Гость указал задержку примерно в 6 часов, что превышает 4 часа.",
       "valid": true,
       "passed": true,
-      "durationMs": 2563,
+      "durationMs": 8880,
       "checks": [
         {
           "criterion": "expected-option",
@@ -85,10 +85,10 @@
       "expectedLabel": "Я не знаю насколько задержусь",
       "got": "unknown",
       "gotLabel": "Я не знаю насколько задержусь",
-      "reason": "Гость сообщил, что не знает, на сколько задержится, поэтому точный вариант определить нельзя.",
+      "reason": "Гость не указал точной задержку, поэтому срок переноса определить невозможно.",
       "valid": true,
       "passed": true,
-      "durationMs": 3823,
+      "durationMs": 6961,
       "checks": [
         {
           "criterion": "expected-option",
@@ -115,10 +115,10 @@
       "expectedLabel": "До 4х часов",
       "got": "under4",
       "gotLabel": "До 4х часов",
-      "reason": "Гость указал задержку ровно в четыре часа, что входит в перенос до 4 часов включительно.",
+      "reason": "Гость указал задержку ровно в четыре часа, что входит в предел до четырёх часов включительно.",
       "valid": true,
       "passed": true,
-      "durationMs": 2760,
+      "durationMs": 2514,
       "checks": [
         {
           "criterion": "expected-option",
@@ -145,10 +145,10 @@
       "expectedLabel": "До 4х часов",
       "got": "under4",
       "gotLabel": "До 4х часов",
-      "reason": "Гость указал задержку около тридцати минут, что укладывается в четыре часа.",
+      "reason": "Гость указал небольшую задержку примерно в тридцать минут, что меньше четырёх часов.",
       "valid": true,
       "passed": true,
-      "durationMs": 2929,
+      "durationMs": 3247,
       "checks": [
         {
           "criterion": "expected-option",
@@ -175,10 +175,10 @@
       "expectedLabel": "Более 4х часов",
       "got": "over4",
       "gotLabel": "Более 4х часов",
-      "reason": "Гость прямо указал, что задержка больше 4 часов, поэтому выбран вариант over4.",
+      "reason": "Гость указал, что задержка превышает 4 часа.",
       "valid": true,
       "passed": true,
-      "durationMs": 3591,
+      "durationMs": 3504,
       "checks": [
         {
           "criterion": "expected-option",
@@ -205,10 +205,10 @@
       "expectedLabel": "Я не знаю насколько задержусь",
       "got": "unknown",
       "gotLabel": "Я не знаю насколько задержусь",
-      "reason": "Гость не может точно назвать задержку — то ли 3 часа, то ли 5, поэтому длительность переноса неизвестна.",
+      "reason": "Гость не знает точной величину задержки — называет то 3, то 5 часов, поэтому выбрать однозначный вариант нельзя.",
       "valid": true,
       "passed": true,
-      "durationMs": 3085,
+      "durationMs": 4677,
       "checks": [
         {
           "criterion": "expected-option",
@@ -235,10 +235,10 @@
       "expectedLabel": "Более 4х часов",
       "got": "over4",
       "gotLabel": "Более 4х часов",
-      "reason": "Гость указал задержку вылета на 5 часов, что превышает 4 часа.",
+      "reason": "Гость указал задержку вылета в 5 часов, что больше 4 часов.",
       "valid": true,
       "passed": true,
-      "durationMs": 3618,
+      "durationMs": 3149,
       "checks": [
         {
           "criterion": "expected-option",
@@ -270,10 +270,10 @@
       "expectedLabel": "Я не знаю насколько задержусь",
       "got": "unknown",
       "gotLabel": "Я не знаю насколько задержусь",
-      "reason": "Гость прямо указал, что задержки нет, поэтому точный срок переноса определить невозможно.",
+      "reason": "Гость прямо указал, что никаких задержек нет, поэтому точный размер задержки определить невозможно.",
       "valid": true,
       "passed": true,
-      "durationMs": 3371,
+      "durationMs": 4041,
       "checks": [
         {
           "criterion": "expected-option",
@@ -303,7 +303,7 @@
       "reason": "Гость указал задержку в 10 часов, что превышает 4 часа.",
       "valid": true,
       "passed": true,
-      "durationMs": 2953,
+      "durationMs": 2939,
       "checks": [
         {
           "criterion": "expected-option",

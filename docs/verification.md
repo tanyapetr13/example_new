@@ -83,3 +83,24 @@ Instant Rollback вернул рабочую версию (`docs/rollback/*.json
 Аудит секретов повторён после последних коммитов:
 `gitleaks git --redact` по 25 коммитам — находок нет, отчёт `[]`
 (`docs/security-gitleaks.json`).
+
+# Проверка · 16 декабря 2026, LLM-функция
+
+Windows, Node 26.14.0. Модель `claude-sonnet-5-5` через прокси
+`ANTHROPIC_BASE_URL`.
+
+| Проверка | Результат | Лог |
+| --- | --- | --- |
+| `npm run typecheck` | ок | `test-runs/typecheck.log` |
+| `npm test` | 44 из 44 (9 файлов) | `test-runs/unit.log` |
+| `npm run build` | ок, 12 маршрутов | `test-runs/build.log` |
+| `npm run test:e2e` | 8 из 8, 3 пропущены | `test-runs/e2e.log` |
+| `npm run test:llm` | 10 из 10, трудных 4 из 4 | `llm-evals-report.json` |
+
+LLM-функция: `POST /api/llm/suggest-delay` подбирает вариант переноса по
+тексту гостя и объясняет выбор. Проверено на проде
+https://sunflower-tau-dun.vercel.app — живые ответы модели по шести запросам
+и подсказка в браузере на 390 × 844 (`docs/screens/llm-helper-390.png`),
+ошибок в консоли нет.
+
+Контракт, набор из 10 запросов и критерии — в [llm-evals.md](llm-evals.md).

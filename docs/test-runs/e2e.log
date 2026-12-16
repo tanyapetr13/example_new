@@ -1,12 +1,16 @@
 
-Running 8 tests using 1 worker
+Running 11 tests using 1 worker
 
-[1/8] [chromium] › tests\e2e\acceptance.spec.ts:19:1 › AC-1: гость видит свой виджет на экране блокировки
-[2/8] [chromium] › tests\e2e\acceptance.spec.ts:35:1 › AC-2: администратор попадает в список броней
-[3/8] [chromium] › tests\e2e\acceptance.spec.ts:45:1 › AC-6: форма брони показывает подсказки и не сохраняет
-[4/8] [chromium] › tests\e2e\acceptance.spec.ts:64:1 › AC-8: гость без брони видит пустой виджет
-[5/8] [chromium] › tests\e2e\acceptance.spec.ts:73:1 › AC-10: выход из аккаунта закрывает сессию
-[6/8] [chromium] › tests\e2e\lock-screen-error.spec.ts:11:1 › AC-ошибка: /?state=error показывает ошибку загрузки брони
-[7/8] [chromium] › tests\e2e\start.spec.ts:3:1 › без входа приложение ведёт на экран входа
-[8/8] [chromium] › tests\e2e\start.spec.ts:11:1 › серверный маршрут доступен без ключей
-  8 passed (1.8m)
+[1/11] [chromium] › tests\e2e\acceptance.spec.ts:19:1 › AC-1: гость видит свой виджет на экране блокировки
+[2/11] [chromium] › tests\e2e\acceptance.spec.ts:35:1 › AC-2: администратор попадает в список броней
+[3/11] [chromium] › tests\e2e\acceptance.spec.ts:45:1 › AC-6: форма брони показывает подсказки и не сохраняет
+[4/11] [chromium] › tests\e2e\acceptance.spec.ts:64:1 › AC-8: гость без брони видит пустой виджет
+[5/11] [chromium] › tests\e2e\acceptance.spec.ts:73:1 › AC-10: выход из аккаунта закрывает сессию
+[6/11] [chromium] › tests\e2e\llm-suggest.spec.ts:11:1 › маршрут подсказки отвечает JSON с вариантом переноса
+[7/11] [chromium] › tests\e2e\llm-suggest.spec.ts:35:1 › пустой текст не ломает маршрут
+[8/11] [chromium] › tests\e2e\llm-suggest.spec.ts:48:1 › гость получает подсказку по своей задержке
+[9/11] [chromium] › tests\e2e\lock-screen-error.spec.ts:11:1 › AC-ошибка: /?state=error показывает ошибку загрузки брони
+[10/11] [chromium] › tests\e2e\start.spec.ts:3:1 › без входа приложение ведёт на экран входа
+[11/11] [chromium] › tests\e2e\start.spec.ts:11:1 › серверный маршрут доступен без ключей
+  3 skipped
+  8 passed (1.9m)

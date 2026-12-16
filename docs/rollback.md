@@ -14,6 +14,9 @@ development):
 | `NEXT_PUBLIC_SUPABASE_URL` | Config (не секрет) | URL проекта Supabase |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Config (не секрет) | publishable key |
 | `MONITOR_PROBE_KEY` | Secret | ключ проверки мониторинга |
+| `ANTHROPIC_API_KEY` | Secret | серверный ключ модели для LLM-функции |
+| `ANTHROPIC_BASE_URL` | Config | адрес API модели (прокси) |
+| `ANTHROPIC_MODEL` | Config | имя модели |
 
 `NEXT_PUBLIC_*` не может быть Secret — Vercel предупреждает об этом, и это
 верно: значение всё равно попадает в браузер. Секретность обеспечивает RLS в
@@ -77,6 +80,14 @@ Vercel требует установленное GitHub-приложение, а
 Если GitHub-приложение Vercel будет установлено на репозиторий, автодеплой
 включится в настройках проекта, и ручной `vercel deploy --prod` станет не
 нужен.
+
+### Алиас прода
+
+После Instant Rollback алиас `sunflower-tau-dun.vercel.app` остался на
+предыдущем деплое: откат меняет прод-деплой, но не переключает алиас.
+Прод снова указывает на свежую сборку после `vercel alias set
+<деплой> sunflower-tau-dun.vercel.app`. Проверено: `GET /api/llm/suggest-delay`
+на алиасе отвечает `200`, а `GET /api/health` — `200 {"ok":true,…}`.
 
 ## Скриншоты и логи
 
